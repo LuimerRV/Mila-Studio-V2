@@ -72,14 +72,6 @@ const mueveAcor=(d,abrir)=>{const p=d.lastElementChild,de=d.offsetHeight,op=d.op
   d.style.overflow='hidden';const h=d.animate([{height:de+'px'},{height:hasta+'px'}],{...LENTO,fill:'forwards'}),o=p.animate([{opacity:op},{opacity:abrir?1:0}],{...LENTO,fill:'forwards'});d.anim=[h,o];h.onfinish=()=>{fin();h.cancel();o.cancel()}};
 acor.forEach(d=>d.firstElementChild.addEventListener('click',e=>{e.preventDefault();const abrir=!d.classList.contains('ab');acor.forEach(x=>{if(x!==d&&x.classList.contains('ab'))mueveAcor(x,false)});mueveAcor(d,abrir)}));
 
-/* Carrusel de proyectos: se desliza con el dedo, las flechas o el teclado */
-const car=$('.car'),S=[...car.children],bv=$('.mando .ver'),fl=$$('.fl');let ci=0;
-const lee=()=>{const max=car.scrollWidth-car.clientWidth,x=car.scrollLeft,o=S[0].offsetLeft;ci=max>0&&x>max-4?S.length-1:S.reduce((m,e,j)=>Math.abs(e.offsetLeft-o-x)<Math.abs(S[m].offsetLeft-o-x)?j:m,0);
-  $('.mando b i').style.width=(ci+1)/S.length*100+'%';fl[0].disabled=!ci;fl[1].disabled=ci===S.length-1;bv.dataset.g=S[ci].className;bv.querySelector('b').textContent=S[ci].dataset.total};
-const va=d=>car.scrollTo({left:S[Math.max(0,Math.min(S.length-1,ci+d))].offsetLeft-S[0].offsetLeft,behavior:quieto?'instant':'smooth'});
-car.addEventListener('scroll',lee,{passive:true});addEventListener('resize',lee);fl.forEach((b,i)=>b.addEventListener('click',()=>va(i?1:-1)));lee();
-car.addEventListener('keydown',e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d&&e.target===car){e.preventDefault();va(d)}});
-
 /* Título de portada: entra línea por línea */
 const h1=$('h1'),texto=h1.textContent;
 const lineas=anima=>{h1.innerHTML=texto.split(' ').map(p=>`<span>${p}</span>`).join(' ');const g=[];let y=null;[...h1.children].forEach(e=>{if(y===null||Math.abs(e.offsetTop-y)>8){g.push([]);y=e.offsetTop}g.at(-1).push(e.textContent)});
@@ -123,7 +115,7 @@ const barre=()=>capas.forEach((c,i)=>{const o={duration:i===capas.length-1?FINAL
   c.firstChild.animate([{transform:'translateY(-100%)'},{transform:'translateY(0)'}],o);const a=c.animate([{transform:'translateY(100%)'},{transform:'translateY(0)'}],o);if(i===capas.length-1)a.onfinish=()=>{c.classList.add('fin');[c,c.firstChild].forEach(e=>e.getAnimations().forEach(x=>x.cancel()));capas.slice(0,-1).forEach(e=>e.remove())}});
 
 /* Entradas: todo sube al aparecer, una sola vez */
-let ojo;const sel='.cab>*,.lista li,.iconos li,.proy .par,.proy figcaption,.car,.mando,.retrato,.nos .texto>*,.marca,.digital>h2,.consiste>*,.tabs,.panel,.lf,.cierre>*,.legal';
+let ojo;const sel='.cab>*,.lista li,.iconos li,.proy .par,.proy figcaption,.retrato,.nos .texto>*,.marca,.digital>h2,.consiste>*,.tabs,.panel,.lf,.cierre>*,.legal';
 const entradas=()=>{ojo?.disconnect();$$('.espera').forEach(e=>e.classList.remove('espera'));if(quieto)return;cifras.forEach(e=>e.textContent=0);
   ojo=new IntersectionObserver(L=>{let i=0;L.forEach(x=>{const e=x.target;if(!x.isIntersecting&&x.boundingClientRect.bottom>=0)return;ojo.unobserve(e);e.classList.remove('espera');if(!x.isIntersecting)return;if(e.matches('h2'))return titulo(e);
     e.animate([{opacity:0,transform:'translateY(30px)'},{opacity:1,transform:'none'}],{duration:850,delay:Math.min(i++,9)*70,easing:SALE,fill:'backwards'})})},{threshold:.1});
@@ -134,6 +126,10 @@ const cun=new IntersectionObserver(L=>L.forEach(x=>{if(x.isIntersecting){cun.uno
 const num2=new IntersectionObserver(([x])=>{if(x.isIntersecting){num2.disconnect();cuentan(cifras)}},{threshold:.6});
 /* quiénes somos: entra el bloque, sube el conteo y con él pasan los espacios hasta llegar a Camila */
 const cor=new IntersectionObserver(([x])=>{if(x.isIntersecting){cor.disconnect();x.target.classList.add('sube');const movil=innerWidth<861;prepara().then(()=>{barre();if(!movil)cuentan(cifras)});if(movil)num2.observe($('.datos'))}},{threshold:.35});
+/* proyectos: las fotos se cargan antes de llegar y la diagonal avanza hasta descubrir el después */
+if(!quieto)$$('.pares .proy').forEach(e=>{e.classList.add('tapa');
+  const c=new IntersectionObserver(([x])=>{if(x.isIntersecting){c.disconnect();e.querySelectorAll('img').forEach(i=>i.loading='eager')}},{rootMargin:'900px'});c.observe(e);
+  const o=new IntersectionObserver(([x])=>{if(x.isIntersecting){o.disconnect();e.classList.remove('tapa')}},{threshold:.2});o.observe(e)});
 if(quieto)$$('.retrato,.pot,.pares,.como').forEach(e=>e.classList.add('sube'));
 
 /* Enlaces al formulario y al inicio: la portada queda fija detrás al bajar y el navegador cree que ya está a la vista, así que el destino se calcula aquí */
