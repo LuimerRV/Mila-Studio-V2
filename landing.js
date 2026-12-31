@@ -126,7 +126,7 @@ const cun=new IntersectionObserver(L=>L.forEach(x=>{if(x.isIntersecting){cun.uno
 const num2=new IntersectionObserver(([x])=>{if(x.isIntersecting){num2.disconnect();cuentan(cifras)}},{threshold:.6});
 /* quiénes somos: entra el bloque, sube el conteo y con él pasan los espacios hasta llegar a Camila */
 const cor=new IntersectionObserver(([x])=>{if(x.isIntersecting){cor.disconnect();x.target.classList.add('sube');const movil=innerWidth<861;prepara().then(()=>{barre();if(!movil)cuentan(cifras)});if(movil)num2.observe($('.datos'))}},{threshold:.35});
-/* proyectos: las fotos se cargan antes de llegar y la diagonal avanza hasta descubrir el después */
+/* proyectos: las fotos se cargan antes de llegar y se descubren de abajo hacia arriba */
 if(!quieto)$$('.pares .proy').forEach(e=>{e.classList.add('tapa');
   const c=new IntersectionObserver(([x])=>{if(x.isIntersecting){c.disconnect();e.querySelectorAll('img').forEach(i=>i.loading='eager')}},{rootMargin:'900px'});c.observe(e);
   const o=new IntersectionObserver(([x])=>{if(x.isIntersecting){o.disconnect();e.classList.remove('tapa')}},{threshold:.2});o.observe(e)});

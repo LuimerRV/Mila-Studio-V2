@@ -106,16 +106,10 @@ main>section:not(.hero){position:relative;z-index:1}.cab{display:grid;gap:22px}
 
 /* proyectos: Alta Vista y Jerónimo a la vez, sobre el arena de la primera versión */
 .pares{--x:76%;background:var(--arena);padding:var(--esp) var(--g);display:grid;gap:44px}
-/* antes y después unidos con la inclinación del triángulo del logo; entre los dos proyectos se forma el triángulo */
-.pares .proy{display:grid;gap:var(--gap);align-content:start}.pares figcaption{padding-top:5px}.pares .t{height:100%}.pares .d .et{background:var(--y)}.pares .a .et{background:#fff}
-/* diagonal: --m es dónde se unen el antes y el después; --d, lo que se inclina el corte (la del triángulo del logo) */
-@property --m{syntax:'<percentage>';inherits:true;initial-value:42%}
-.dia{--al:260px;--d:calc(var(--al)*.476);--s:5px;--m:42%;position:relative;height:var(--al);transition:--m 1.5s cubic-bezier(.65,0,.15,1);overflow:hidden;border-radius:var(--rf)}.tapa .dia{--m:100%}
-.dia .t{position:absolute;top:0}.dia .a{left:0;width:calc(var(--m) + var(--d)/2 - var(--s))}.dia .d{right:0;width:calc(100% - var(--m) + var(--d)/2 - var(--s))}
-.alta .dia .a{clip-path:polygon(0 0,100% 0,calc(100% - var(--d)) 100%,0 100%)}.alta .dia .d{clip-path:polygon(var(--d) 0,100% 0,100% 100%,0 100%)}
-.jeronimo .dia .a{clip-path:polygon(0 0,calc(100% - var(--d)) 0,100% 100%,0 100%)}.jeronimo .dia .d{clip-path:polygon(0 0,100% 0,100% 100%,var(--d) 100%)}
-.dia .d .et{left:auto;right:12px}.dia .t:focus-visible .et{outline:3px solid #000;outline-offset:2px}
-.det{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap);height:110px}.det .t{transition:opacity .85s,transform .85s cubic-bezier(.2,.7,.2,1)}.det .t:nth-child(1){transition-delay:.7s}.det .t:nth-child(2){transition-delay:.8s}.det .t:nth-child(3){transition-delay:.9s}.tapa .det .t{opacity:0;transform:translateY(30px)}
+/* cruzado: una foto grande y un antes y después más chico; en Alta Vista la grande va arriba y en Jerónimo abajo */
+.pares .proy{display:grid;gap:var(--gap);align-content:start}.pares figcaption{padding-top:5px}.pares .t{height:100%}.pares .gr{height:260px}.pares .d .et{background:var(--y)}.pares .a .et{background:#fff}
+.duo{display:grid;grid-template-columns:2fr 3fr;gap:var(--gap);height:210px}
+.pares .t{transition:clip-path 1.1s cubic-bezier(.7,0,.2,1);clip-path:inset(0 0 0 0 round 5px)}.pares .tapa .t{clip-path:inset(100% 0 0 0 round 5px)}.pares .duo .a{transition-delay:.15s}.pares .duo .d{transition-delay:.3s}@media print{.pares .tapa .t{clip-path:none}}
 
 /* quiénes somos: foto a la izquierda sobre el bloque amarillo, que asoma 24 px y no llega al borde de la página */
 .nos{background:#fff;display:grid;gap:44px;overflow:clip}
@@ -151,7 +145,7 @@ footer{z-index:1;padding:clamp(44px,3.9vw,64px) var(--g) 0;display:grid;gap:30px
 
 @media(min-width:861px){
 .titulo{grid-area:1/1;margin:120px 0 min(var(--g),72px) var(--g);max-width:52vw}.form{grid-area:1/1;justify-self:end;align-self:end;width:min(410px,31vw);margin:110px var(--g) min(var(--g),72px)}
-.casas{grid-template-columns:minmax(0,38fr) minmax(0,58fr)}.casas .texto{position:sticky;top:120px;align-self:start}.pot{grid-template-columns:minmax(0,58fr) minmax(0,38fr)}.pot .proy{order:-1}.pares{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,3.4vw,64px)}.dia{--al:clamp(290px,25vw,440px);--s:7px}.det{height:clamp(120px,10vw,190px)}.pares figcaption{flex-wrap:nowrap}.pares .ver{flex:none}
+.casas{grid-template-columns:minmax(0,38fr) minmax(0,58fr)}.casas .texto{position:sticky;top:120px;align-self:start}.pot{grid-template-columns:minmax(0,58fr) minmax(0,38fr)}.pot .proy{order:-1}.pares{grid-template-columns:minmax(0,58fr) minmax(0,42fr);gap:clamp(28px,3.4vw,64px)}.pares .gr{height:clamp(290px,25vw,440px)}.duo{height:clamp(190px,16vw,290px)}.pares figcaption{flex-wrap:nowrap}.pares .ver{flex:none}
 /* mosaicos: todas las fotos del mismo alto, 360 px a 1440 */
 .mos .t{aspect-ratio:auto!important;height:clamp(290px,25vw,440px)}.pot .texto{align-self:center}
 .nos{grid-template-columns:minmax(0,46fr) minmax(0,54fr);gap:clamp(40px,5vw,96px)}.pila{aspect-ratio:auto;min-height:clamp(560px,46vw,860px)}
